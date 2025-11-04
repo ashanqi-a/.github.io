@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>日常小礼物</title>
+    <style>
+        body {
+            font-family: "微软雅黑", sans-serif;
+            padding: 0;
+            background-color: #f5f7fa; /* 柔和浅背景，贴合日常氛围 */
+            margin: 0;
+            min-height: 100vh;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2394b8ff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            display: flex; /* 开启弹性布局，让子元素居中 */
+            align-items: center; /* 垂直居中 */
+            justify-content: center; /* 水平居中 */
+        }
+        .control-panel {
+            padding: 25px 20px;
+            background-color: white; /* 白色面板，更显干净 */
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(148,184,255,0.3); /* 浅蓝色阴影，温柔日常 */
+            border: 2px solid #94b8ff;
+            width: 80%; /* 适配移动端宽度 */
+            max-width: 350px; /* 最大宽度限制 */
+            text-align: center; /* 内部文字居中 */
+        }
+        .control-panel p {
+            color: #4a4a4a; /* 深灰色文字，清晰易读 */
+            font-size: 1.1rem;
+            margin: 0 0 20px 0;
+            font-weight: 500;
+        }
+        button {
+            padding: 18px 24px;
+            font-size: 1.3rem;
+            background-color: #94b8ff; /* 柔和蓝色 */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 12px rgba(148,184,255,0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #7aa7ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(148,184,255,0.5);
+        }
+
+        /* 普通弹窗 - 日常风格 */
+        .warm-tip {
+            position: fixed;
+            width: 36.4%; /* 保持原尺寸比例 */
+            min-width: 130px;
+            padding: 15.6px 10.4px;
+            border-radius: 10.4px;
+            font-size: 1.17rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, transform 0.3s;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        /* 弹窗出现动画 */
+        .warm-tip::before {
+            content: attr(data-icon);
+            margin-right: 6px;
+            font-size: 1.2em;
+        }
+
+        /* 最后弹窗 - 颜色预设 */
+        .final-tip {
+            position: fixed;
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 15px;
+            min-height: 180px;
+            border-radius: 16px;
+            font-size: 2rem;
+            font-weight: bold;
+            background-color: #94b8ff; /* 主色调统一 */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            box-shadow: 0 8px 25px rgba(116,162,255,0.4);
+            text-align: center;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid #e0ecff; /* 浅蓝边框，更柔和 */
+        }
+        /* 最后弹窗装饰 */
+        .final-tip::before {
+            content: "✨";
+            margin-right: 12px;
+            font-size: 1.5em;
+        }
+        .final-tip::after {
+            content: "💖";
+            margin-left: 12px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="control-panel">
+        <p>日常小礼物 ✨</p>
+        <button onclick="startTips()">领取</button>
+    </div>
+
+    <div id="tipContainer"></div>
+
+    <script>
+        // 文案（随便改）
+        const tips = [
+            '早安呀，新的一天加油', '记得多喝水哦', '午餐要好好吃呀',
+            '累了就歇会儿，别勉强', '今天也要保持开心', '多微笑，运气会更好',
+            '晚上早点休息呀', '照顾好自己最重要', '偶尔放松一下吧',
+            '你真的很棒呀', '慢慢来，一切都会好', '珍惜当下的美好',
+            '记得给家人报平安', '做喜欢的事，取悦自己', '天气变化多注意保暖',
+            '保持好心情，万事顺意', '别给自己太大压力', '平凡的日子也有光',
+            '朋友是生活的小确幸', '认真对待每一件小事', '你值得所有温柔'
+        ];
+
+        // 日常柔和配色（浅蓝、浅粉、浅绿、米黄等温柔色调）
+        const bgColors = [
+            '#94b8ff', // 浅蓝
+            '#ffc1e9', // 浅粉
+            '#b3e0ff', // 淡蓝
+            '#d4f1f9', // 天蓝
+            '#ffe4e1', // 浅红
+            '#f0f8fb', // 极浅蓝
+            '#f9e8d9', // 米黄
+            '#e6f7ee', // 浅绿
+            '#fff0f5', // 柔粉
+            '#f5fafe', // 浅灰蓝
+            '#fff8e6', // 浅黄
+            '#f0e6ff', // 浅紫
+            '#e8f4f8'  // 淡蓝
+        ];
+
+        // 日常可爱图标库（贴合生活场景）
+        const dailyIcons = ['☕', '🌸', '🌿', '🍉', '📚', '💤', '☀️', '💖', '🍽️', '🧘', '📱', '🌙'];
+
+        // 生成单个日常弹窗
+        function createTip() {
+            const tip = document.createElement('div');
+            tip.className = 'warm-tip';
+            // 随机添加文案、颜色、图标
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            const randomColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            const randomIcon = dailyIcons[Math.floor(Math.random() * dailyIcons.length)];
+            
+            tip.textContent = randomTip;
+            tip.style.backgroundColor = randomColor;
+            tip.setAttribute('data-icon', randomIcon); // 图标通过伪元素显示
+
+            // 文字颜色自动适配背景（深色背景用白色，浅色背景用黑色）
+            const isDark = [
+                '#94b8ff', '#ffc1e9', '#b3e0ff', '#f0e6ff'
+            ].includes(randomColor);
+            tip.style.color = isDark ? 'white' : '#333333';
+
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            document.getElementById('tipContainer').appendChild(tip);
+            const tipWidth = tip.offsetWidth;
+            const tipHeight = tip.offsetHeight;
+
+            const x = Math.floor(Math.random() * (viewportWidth - tipWidth));
+            const y = Math.floor(Math.random() * (viewportHeight - tipHeight));
+
+            tip.style.left = `${x}px`;
+            tip.style.top = `${y}px`;
+
+            // 弹窗出现动画
+            setTimeout(() => {
+                tip.style.transform = 'scale(1.05)';
+            }, 50);
+
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    tip.style.opacity = '0';
+                    tip.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        tip.remove();
+                        resolve();
+                    }, 500);
+                }, 6666);//（弹窗显示6.666秒后自动消失，防止弹窗过多）
+            });
+        }
+
+        // 最后结尾弹窗
+        function showFinalTip() {
+            const finalTexts = ['多去晒晒太阳 ', '记得按时吃饭', '希望你每天都可以睡个好觉'];
+            const finalTip = document.createElement('div');
+            finalTip.className = 'final-tip';
+            document.body.appendChild(finalTip);
+
+            let textIndex = 0;
+            const textInterval = setInterval(() => {
+                if (textIndex < finalTexts.length) {
+                    finalTip.textContent = finalTexts[textIndex];
+                    textIndex++;
+                } else {
+                    clearInterval(textInterval);
+                    finalTip.style.opacity = '0';
+                    finalTip.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                    setTimeout(() => finalTip.remove(), 500);
+                }
+            }, 2000); // 每句显示2秒后自动消失，足够阅读，机型性能适配（时间可修改）
+        }
+
+        // 批量生成弹窗（当前生成80弹窗，自行修改即可）
+        async function startTips() {
+            const totalTips = 80;
+            const interval = 200;
+
+            const tipPromises = [];
+
+            for (let i = 0; i < totalTips; i++) {
+                await new Promise(resolve => setTimeout(resolve, interval));
+                const tipPromise = createTip();
+                tipPromises.push(tipPromise);
+            }
+
+            await Promise.all(tipPromises);
+            setTimeout(showFinalTip, 500); // 延迟0.5秒，确保界面干净
+        }
+    </script>
+</body>
+</html>
