@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>日常小礼物</title>
+    <title>每日小礼包</title>
     <style>
         body {
             font-family: "微软雅黑", sans-serif;
             padding: 0;
-            background-color: #f5f7fa; /* 柔和浅背景，贴合日常氛围 */
+            background-color: #f5f7fa; /* 柔和浅背景，贴合内敛氛围 */
             margin: 0;
             min-height: 100vh;
             background-image: 
@@ -52,7 +52,7 @@
             box-shadow: 0 8px 16px rgba(148,184,255,0.5);
         }
 
-        /* 普通弹窗 - 日常风格 */
+        /* 普通弹窗 */
         .warm-tip {
             position: fixed;
             width: 36.4%; /* 保持原尺寸比例 */
@@ -97,16 +97,16 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            border: 2px solid #e0ecff; /* 浅蓝边框，更柔和 */
+            border: 2px solid #e0ecff; /* 浅蓝边框 */
         }
         /* 最后弹窗装饰 */
         .final-tip::before {
-            content: "✨";
+            content: "🐱";
             margin-right: 12px;
             font-size: 1.5em;
         }
         .final-tip::after {
-            content: "💖";
+            content: "🐇";
             margin-left: 12px;
             font-size: 1.5em;
         }
@@ -114,25 +114,39 @@
 </head>
 <body>
     <div class="control-panel">
-        <p>日常小礼物 ✨</p>
+        <p>你有一份礼物待领取 🎁</p>
         <button onclick="startTips()">领取</button>
     </div>
 
     <div id="tipContainer"></div>
 
     <script>
-        // 文案（随便改）
+        // 祝福词语（想说什么自己编，编不下去了）
         const tips = [
-            '早安呀，新的一天加油', '记得多喝水哦', '午餐要好好吃呀',
-            '累了就歇会儿，别勉强', '今天也要保持开心', '多微笑，运气会更好',
-            '晚上早点休息呀', '照顾好自己最重要', '偶尔放松一下吧',
-            '你真的很棒呀', '慢慢来，一切都会好', '珍惜当下的美好',
-            '记得给家人报平安', '做喜欢的事，取悦自己', '天气变化多注意保暖',
-            '保持好心情，万事顺意', '别给自己太大压力', '平凡的日子也有光',
-            '朋友是生活的小确幸', '认真对待每一件小事', '你值得所有温柔'
+            '你那些细腻的心思，其实都很珍贵',
+            '不想合群就不合呀，舒服最重要',
+            '一个人待着不是孤单，是在充电呀',
+            '别总想着照顾别人，也疼疼自己',
+            '想太多的时候，就歇会儿别钻牛角尖',
+            '你悄悄付出的那些，真的有人看得到',
+            '不用逼自己变开朗，安静也很好',
+            '偶尔偷懒没关系，不用事事做到位',
+            '你的善良要带点锋芒，别委屈自己',
+            '心里有想法就说，不用总憋着呀',
+            '累了就躺平，不用向谁证明坚强',
+            '那些奇奇怪怪的念头，也很可爱呀',
+            '不用追求所有人喜欢，你已经很棒了',
+            '情绪不好就哭一场，没什么丢人的',
+            '慢慢走也没关系，不用赶别人的节奏',
+            '你感知美好那么强，要多爱自己呀',
+            '不用勉强自己融入，同频的人会来',
+            '接受自己的不完美，你已经够好啦',
+            '别太在意别人的看法，你开心就好',
+            '独处时看看天，心情会慢慢变好',
+            '你的温柔，要先留给自己呀'
         ];
 
-        // 日常柔和配色（浅蓝、浅粉、浅绿、米黄等温柔色调）
+        // 配色（浅蓝、浅粉、浅绿、米黄等温柔色调，感觉暖色调比较舒服）
         const bgColors = [
             '#94b8ff', // 浅蓝
             '#ffc1e9', // 浅粉
@@ -149,8 +163,8 @@
             '#e8f4f8'  // 淡蓝
         ];
 
-        // 日常可爱图标库（贴合生活场景）
-        const dailyIcons = ['☕', '🌸', '🌿', '🍉', '📚', '💤', '☀️', '💖', '🍽️', '🧘', '📱', '🌙'];
+        // 提供调用的图标库（快捷的图标）
+        const dailyIcons = ['🌙', '🍵', '🌸', '🌿', '📚', '💧', '⭐', '🧘', '🌼', '📝', '💖', '🌞','🐱'];
 
         // 生成单个日常弹窗
         function createTip() {
@@ -201,9 +215,9 @@
             });
         }
 
-        // 最后结尾弹窗
+        // 最后结尾弹窗（真有人能看到这里还不关掉网页吗）
         function showFinalTip() {
-            const finalTexts = ['多去晒晒太阳 ', '记得按时吃饭', '希望你每天都可以睡个好觉'];
+            const finalTexts = ['好好爱自己 ', '慢慢享受生活', '你真的很值得'];
             const finalTip = document.createElement('div');
             finalTip.className = 'final-tip';
             document.body.appendChild(finalTip);
